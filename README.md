@@ -60,7 +60,7 @@ GitHub Actionsでは認証情報なしで同じ検証を行います。外部PR�
 
 既存GTM（GTM-PR49LG4）は本番ビルドだけで読み込みます。Amazonリンクは直接遷移を維持し、`affiliate_click`に記事ID・掲載位置・取得可能なASINを付けます。GTM側の重複タグと既存計測設定の照合は必要です。CSPは`public/_headers`でReport-Onlyから開始し、実埋め込み・計測の検証後に強制へ切り替えます。
 
-ロールバックは直近正常なCloudflareデプロイへの復元を基本とし、移行自体の問題ならCustom Domainの競合設定を解除して保存済みVercel用DNSへ戻します。Cloudflare DNSは維持し、ネームサーバーの再変更を通常の復旧手順にはしません。
+ロールバックは直近で正常に動いていたCloudflareのデプロイに戻して行います。Cloudflare DNSは維持し、ネームサーバーの再変更を通常の復旧手順にはしません。
 
 ## 移行状況（2026-10-12）
 
