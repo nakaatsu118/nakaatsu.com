@@ -18,33 +18,30 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.08rem;
+  gap: 0 0.2rem;
   margin-bottom: 0.16rem;
 }
 
 .filterButton {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
-  padding: 0.1rem 0.2rem;
-  border: 1px solid var(--c-white-1);
-  border-radius: 0.24rem;
-  background: transparent;
-  color: var(--c-white-1);
-  font: inherit;
-  cursor: pointer;
+  font-size: 0.14rem;
+  border-bottom: 2px solid transparent;
+  color: color-mix(in srgb, var(--c-white-1) 80%, transparent);
   transition:
-    background-color 0.2s,
+    border-color 0.2s,
     color 0.2s;
 }
 
 .filterButton[aria-current='page'] {
-  background: var(--c-primary);
   border-color: var(--c-primary);
-  color: var(--c-black-1);
+  color: var(--c-white-1);
   font-weight: 700;
 }
 
 .filterButton:hover {
-  border-color: var(--c-primary);
+  color: var(--c-white-1);
 }
 
 .filterButton:focus-visible {
