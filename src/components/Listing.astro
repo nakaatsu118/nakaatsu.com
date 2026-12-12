@@ -31,7 +31,9 @@ const title = `${page.category?.name || 'Blog'}${page.current > 1 ? ` – ${page
         <a
           class={styles.filterButton}
           href="/blog"
-          aria-current={!page.category ? 'page' : undefined}
+          aria-current={
+            !page.category && page.current === 1 ? 'page' : undefined
+          }
         >
           すべて
         </a>
@@ -40,16 +42,16 @@ const title = `${page.category?.name || 'Blog'}${page.current > 1 ? ` – ${page
             class={styles.filterButton}
             href={categoryPath(category.id)}
             aria-current={
-              page.category?.id === category.id ? 'page' : undefined
+              page.category?.id === category.id && page.current === 1
+                ? 'page'
+                : undefined
             }
           >
             {category.name}
           </a>
         ))}
       </nav>
-      <p class:list={['result-count', styles.resultCount]}>
-        {page.total}件の記事
-      </p>
+      <p class:list={['result-count', styles.resultCount]}>{page.total}件</p>
       <BlogCards blogs={page.blogs} />
       {page.total === 0 && <p>記事がありません。</p>}
       {page.count > 1 && (

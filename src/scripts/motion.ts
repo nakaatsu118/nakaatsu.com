@@ -1,16 +1,31 @@
 import { animate, hover, inView, press, scopeMotion, scroll } from 'motion';
 
+// Between blog listing pages only the cards should animate, so the page
+// doesn't look like it reloads when switching categories.
+const LISTING_PATH = /^\/blog(\/category\/[^/]+)?(\/page\/\d+)?\/?$/;
+// TypeScript's DOM lib has NavigationActivation but not window.navigation yet.
+const activation = (
+  window as { navigation?: { activation?: NavigationActivation | null } }
+).navigation?.activation;
+const fromListing =
+  activation?.navigationType !== 'reload' &&
+  !!activation?.from?.url &&
+  LISTING_PATH.test(new URL(activation.from.url).pathname) &&
+  LISTING_PATH.test(location.pathname);
+
 function startMotion() {
   // HTML stays visible until JS starts an animation, including offscreen content.
   const main = document.querySelector<HTMLElement>('main');
-  if (main) animate(main, { opacity: [0, 1] }, { duration: 0.3 });
-  document
-    .querySelectorAll<HTMLElement>('section[data-reveal]')
-    .forEach((element) => {
-      inView(element, () => {
-        animate(element, { opacity: [0, 1] }, { duration: 0.2, delay: 0.1 });
+  if (!fromListing) {
+    if (main) animate(main, { opacity: [0, 1] }, { duration: 0.3 });
+    document
+      .querySelectorAll<HTMLElement>('section[data-reveal]')
+      .forEach((element) => {
+        inView(element, () => {
+          animate(element, { opacity: [0, 1] }, { duration: 0.2, delay: 0.1 });
+        });
       });
-    });
+  }
   const hero = document.querySelector<HTMLElement>('.hero');
   if (hero) {
     animate(
