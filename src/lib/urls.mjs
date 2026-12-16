@@ -4,6 +4,7 @@ export const canonicalPath = (pathname) =>
     ? '/'
     : pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 export const blogPath = (id) => `/blog/${encodeURIComponent(id)}`;
+export const diaryPath = (id) => `/diary/${encodeURIComponent(id)}`;
 export const categoryPath = (id) => `/blog/category/${encodeURIComponent(id)}`;
 export function pagePath(base, page) {
   if (!Number.isSafeInteger(page) || page < 1)

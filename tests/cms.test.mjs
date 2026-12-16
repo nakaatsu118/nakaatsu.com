@@ -30,15 +30,15 @@ test('paginates all content and checks ids/timestamps without refetching bodies'
       assert.equal(init.redirect, 'error');
       assert.ok(init.signal);
       requests.push(url);
-      if (url.pathname.endsWith('/works')) return response([]);
+      if (!url.pathname.endsWith('/blogs')) return response([]);
       const offset = Number(url.searchParams.get('offset'));
       return response(blogs.slice(offset, offset + 100), blogs.length);
     },
   });
   assert.equal(result.blogs.length, 101);
-  assert.equal(requests.length, 6);
+  assert.equal(requests.length, 8);
   assert.equal(
-    requests[3].searchParams.get('fields'),
+    requests[4].searchParams.get('fields'),
     'id,publishedAt,updatedAt',
   );
 });
@@ -75,7 +75,7 @@ test('retries transient failures and fails on persistent errors without leaking 
       ++attempts < 3 ? new Response('', { status: 503 }) : response([]),
   });
   assert.equal(result.blogs.length, 0);
-  assert.equal(attempts, 6);
+  assert.equal(attempts, 8);
 });
 
 test('rejects partial results, duplicate ids and invalid public content', async () => {
@@ -92,6 +92,40 @@ test('rejects partial results, duplicate ids and invalid public content', async 
   await assert.rejects(
     fetchSnapshot({ ...options, fetchImpl: async () => response([], 2) }),
     /incomplete/,
+  );
+});
+
+test('fetches diaries with optional categories and validates them like blogs', async () => {
+  const result = await fetchSnapshot({
+    ...options,
+    fetchImpl: async (url) =>
+      url.pathname.endsWith('/diaries')
+        ? response([
+            blog('old'),
+            {
+              ...blog('new'),
+              publishedAt: '2026-10-02T00:00:00.000Z',
+              updatedAt: '2026-10-02T00:00:00.000Z',
+              category: { id: 'plants', name: '植物' },
+            },
+          ])
+        : response([]),
+  });
+  assert.deepEqual(
+    result.diaries.map(({ id }) => id),
+    ['new', 'old'],
+  );
+  await assert.rejects(
+    fetchSnapshot({
+      ...options,
+      fetchImpl: async (url) =>
+        response(
+          url.pathname.endsWith('/diaries')
+            ? [{ ...blog('one'), title: '' }]
+            : [],
+        ),
+    }),
+    /title/,
   );
 });
 

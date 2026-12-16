@@ -11,6 +11,17 @@ export const fixture = {
     updatedAt: date,
     category: i < 10 ? { id: 'plants', name: '植物' } : undefined,
   })),
+  diaries: Array.from({ length: 4 }, (_, i) => ({
+    id: `diary-${i + 1}`,
+    title:
+      i === 0
+        ? '長い日記タイトル：水草の植え替えをして、夕方は近所を散歩した日'
+        : `検証日記 ${i + 1}`,
+    content: `<h2>今日のこと</h2><p>これは自動検証用の日記です。</p><p>二段落目の本文です。</p>`,
+    publishedAt: `2026-10-0${4 - i}T00:00:00.000Z`,
+    updatedAt: `2026-10-0${4 - i}T00:00:00.000Z`,
+    category: i % 2 ? undefined : { id: 'plants', name: '植物' },
+  })),
   works: [
     {
       id: 'fixture-work',

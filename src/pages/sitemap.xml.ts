@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getContent } from '../lib/content';
-import { blogPath, listingPages } from '../lib/urls.mjs';
+import { blogPath, diaryPath, listingPages } from '../lib/urls.mjs';
 export const GET: APIRoute = async ({ site }) => {
-  const { blogs } = await getContent();
+  const { blogs, diaries } = await getContent();
   const escape = (value: string) =>
     value
       .replaceAll('&', '&amp;')
@@ -18,9 +18,12 @@ export const GET: APIRoute = async ({ site }) => {
     ].map(
       (path) => `<url><loc>${escape(new URL(path, site).href)}</loc></url>`,
     ),
-    ...blogs.map(
-      (blog) =>
-        `<url><loc>${escape(new URL(blogPath(blog.id), site).href)}</loc><lastmod>${escape(blog.updatedAt)}</lastmod></url>`,
+    ...[
+      ...blogs.map((blog) => [blogPath(blog.id), blog.updatedAt]),
+      ...diaries.map((diary) => [diaryPath(diary.id), diary.updatedAt]),
+    ].map(
+      ([path, lastmod]) =>
+        `<url><loc>${escape(new URL(path, site).href)}</loc><lastmod>${escape(lastmod)}</lastmod></url>`,
     ),
   ];
   return new Response(

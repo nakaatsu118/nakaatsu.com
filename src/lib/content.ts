@@ -1,7 +1,7 @@
 import { fetchSnapshot } from './cms.mjs';
 import { sanitizeContent } from './sanitize-content.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { blogPath, listingPages } from './urls.mjs';
+import { blogPath, diaryPath, listingPages } from './urls.mjs';
 
 export interface CmsImage {
   url: string;
@@ -21,6 +21,14 @@ export interface Blog {
   eyecatch?: CmsImage;
   category?: Category;
 }
+export interface Diary {
+  id: string;
+  title: string;
+  content: string;
+  publishedAt: string;
+  updatedAt: string;
+  category?: Category;
+}
 export interface Work {
   id: string;
   title: string;
@@ -35,6 +43,7 @@ export interface Work {
 export interface Snapshot {
   blogs: Blog[];
   works: Work[];
+  diaries: Diary[];
 }
 
 let snapshot: Promise<Snapshot> | undefined;
@@ -60,18 +69,22 @@ export function getContent(): Promise<Snapshot> {
             '/privacyPolicy',
             ...listingPages(data.blogs).map((page) => page.path),
             ...data.blogs.map((blog) => blogPath(blog.id)),
+            ...data.diaries.map((diary) => diaryPath(diary.id)),
           ],
           blogCount: data.blogs.length,
+          diaryCount: data.diaries.length,
           workCount: data.works.length,
         }),
       );
     }
+    const clean = <T extends Blog | Diary>(item: T): T => ({
+      ...item,
+      content: sanitizeContent(item.content),
+    });
     return {
       ...data,
-      blogs: data.blogs.map((blog) => ({
-        ...blog,
-        content: sanitizeContent(blog.content),
-      })),
+      blogs: data.blogs.map(clean),
+      diaries: data.diaries.map(clean),
     };
   });
   return snapshot;
