@@ -38,13 +38,20 @@ Markdown の記法は変換せず、文字のまま残す。
 `mcp__claude_ai_nakaatsu_com_Microcms_MCP__microcms_create_content_published` を1回だけ呼ぶ。ツールが読み込まれていなければ ToolSearch で読み込む。
 
 - `endpoint`: `diaries`
+- `contentId`: 公開の直前に `TZ=Asia/Tokyo date +%Y%m%d-%H%M` を実行して得た日本時間の日時（例: `20261216-2138`）
 - `content`: `{ "title": タイトル, "content": 変換した HTML }`
 
 `category` は、ユーザーが入力の外で指定したときだけ付ける。`categories` の一覧から名前が一致するものの ID を使う。
 
 名前に `nakaatsu_com` が付かない microCMS のツールは、別のサービスにつながっているので使わない。nakaatsu.com 用のツールがないときは、公開せずに接続の確認を頼む。
 
-エラーやタイムアウトのときは、すぐに再実行しない。`diaries` の一覧を新しい順に取得し、同じタイトルの日記がないことを確かめてから、もう一度だけ実行する。
+エラーやタイムアウトのときは、すぐに再実行しない。`diaries` から同じ `contentId` の日記を取得して、次のように分ける。
+
+- 同じタイトルの日記があれば、公開できている。再実行せずに報告する。
+- 別のタイトルの日記があれば、ID が重なっている。1分以上待ってから日時を取り直し、もう一度だけ実行する。
+- 日記がなければ、同じ `contentId` でもう一度だけ実行する。
+
+`contentId` を省いて公開しない。権限のエラーで ID を指定できないときは、公開せずにエラーの内容を伝える。
 
 ## 報告
 
