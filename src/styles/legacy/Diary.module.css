@@ -1,0 +1,110 @@
+.diaryWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-margin-top: 0.8rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.16rem 0.24rem 0.16rem 0.16rem;
+  background-color: var(--c-black-3);
+  border-radius: 0.4rem 0.4rem 0 0.4rem;
+}
+
+/* Tear-off calendar sheet, same palette as /images/calendar.svg */
+.date {
+  flex-shrink: 0;
+  width: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 0.12rem;
+  background-color: var(--c-white-4);
+  color: var(--c-black);
+  line-height: 1;
+}
+
+.month {
+  width: 100%;
+  padding: 0.06rem 0;
+  text-align: center;
+  font-size: 0.12rem;
+  font-weight: 700;
+  color: var(--c-white-4);
+  background-color: #e17b80;
+}
+
+.day {
+  padding-top: 0.06rem;
+  font-size: 0.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.year {
+  padding: 0.02rem 0 0.08rem;
+  font-size: 0.11rem;
+  color: var(--c-black-4);
+  letter-spacing: 0.05em;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.text h3 {
+  font-weight: 600;
+  line-height: 0.24rem;
+  letter-spacing: 0.05em;
+}
+
+.category {
+  font-size: 0.12rem;
+  font-weight: 600;
+  color: var(--c-black);
+  background-color: var(--c-white-1);
+  padding: 0.06rem 0.16rem;
+  border-radius: 0.8rem 0.8rem 0 0.8rem;
+}
+
+.arrow {
+  flex-shrink: 0;
+  font-size: 0.24rem;
+  color: var(--c-primary);
+}
+
+@media screen and (max-width: 768px) {
+  .row {
+    gap: 0.16rem;
+    padding: 0.12rem 0.16rem 0.12rem 0.12rem;
+    border-radius: 0.24rem 0.24rem 0 0.24rem;
+  }
+
+  .date {
+    width: 0.6rem;
+  }
+
+  .day {
+    font-size: 0.24rem;
+  }
+
+  .text h3 {
+    font-size: 0.15rem;
+    line-height: 0.22rem;
+  }
+}

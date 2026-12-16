@@ -2,6 +2,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const fields = {
   blogs: 'id,title,content,eyecatch,category,publishedAt,updatedAt',
+  diaries: 'id,title,content,category,publishedAt,updatedAt',
   works:
     'id,title,link,visual,description,skill,published,publishedAt,updatedAt',
 };
@@ -39,7 +40,7 @@ function validateImage(image) {
 export function validateContent(item, endpoint) {
   validateIdentity(item);
   requireString(item.title, 'title');
-  if (endpoint === 'blogs') {
+  if (endpoint === 'blogs' || endpoint === 'diaries') {
     if (typeof item.content !== 'string')
       throw new Error('Invalid CMS content');
     validateImage(item.eyecatch);
@@ -150,12 +151,12 @@ export async function fetchSnapshot({
     return items;
   }
   const snapshot = {};
-  for (const endpoint of ['blogs', 'works']) {
+  for (const endpoint of ['blogs', 'works', 'diaries']) {
     snapshot[endpoint] = await readAll(endpoint, fields[endpoint]);
     snapshot[endpoint].forEach((item) => validateContent(item, endpoint));
   }
   // A second lightweight pass catches publication changes during pagination.
-  for (const endpoint of ['blogs', 'works']) {
+  for (const endpoint of ['blogs', 'works', 'diaries']) {
     const current = await readAll(endpoint, 'id,publishedAt,updatedAt');
     const signature = (items) =>
       JSON.stringify(
@@ -168,11 +169,12 @@ export async function fetchSnapshot({
     if (signature(current) !== signature(snapshot[endpoint]))
       throw new Error(`CMS ${endpoint} changed during build; rebuild`);
   }
-  snapshot.blogs.sort(
-    (a, b) =>
-      Date.parse(b.publishedAt) - Date.parse(a.publishedAt) ||
-      a.id.localeCompare(b.id),
-  );
+  for (const endpoint of ['blogs', 'diaries'])
+    snapshot[endpoint].sort(
+      (a, b) =>
+        Date.parse(b.publishedAt) - Date.parse(a.publishedAt) ||
+        a.id.localeCompare(b.id),
+    );
   snapshot.works.sort(
     (a, b) =>
       Date.parse(b.published) - Date.parse(a.published) ||

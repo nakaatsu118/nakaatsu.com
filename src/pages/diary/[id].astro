@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import CardHeader from '../../components/CardHeader.astro';
+import styles from '../../styles/legacy/Article.module.css';
+import Iframely from '../../components/Iframely.astro';
+import { getContent } from '../../lib/content';
+import { formatDate } from '../../lib/urls.mjs';
+import { contentDescription } from '../../lib/sanitize-content.mjs';
+export async function getStaticPaths() {
+  const { diaries } = await getContent();
+  return diaries.map((diary) => ({
+    params: { id: diary.id },
+    props: { diary },
+  }));
+}
+const { diary } = Astro.props;
+---
+
+<Layout
+  title={diary.title}
+  description={contentDescription(diary.content)}
+  article
+  publishedAt={diary.publishedAt}
+  updatedAt={diary.updatedAt}
+>
+  <Card>
+    <CardHeader title={diary.title} icon="/images/calendar.svg" share primary />
+    <article class={styles.blogPageContainer}>
+      <div class={styles.infoContainer}>
+        <time datetime={diary.publishedAt}>
+          {formatDate(diary.publishedAt)}
+        </time>
+        {diary.category && (
+          <span class={styles.category}>{diary.category.name}</span>
+        )}
+      </div>
+      <div class:list={['content', styles.content]} set:html={diary.content} />
+      {diary.content.includes('data-iframely-url=') && <Iframely />}
+    </article>
+  </Card>
+</Layout>

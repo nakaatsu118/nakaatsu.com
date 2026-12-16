@@ -75,5 +75,5 @@ assert.match(
   /X-Content-Type-Options: nosniff/,
 );
 console.log(
-  `Verified ${manifest.paths.length} public routes, ${manifest.blogCount} articles and ${manifest.workCount} works (${fixture ? 'fixtures' : 'CMS'}).`,
+  `Verified ${manifest.paths.length} public routes, ${manifest.blogCount} articles, ${manifest.diaryCount} diaries and ${manifest.workCount} works (${fixture ? 'fixtures' : 'CMS'}).`,
 );
