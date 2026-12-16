@@ -17,7 +17,8 @@
   display: flex;
   font-size: 0.14rem;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  min-height: 0.4rem; /* category chip height, kept when there is no chip */
   background-color: var(--c-black-4);
   color: var(--c-white-1);
   width: 100%;
@@ -209,6 +210,10 @@
 }
 
 @media screen and (max-width: 768px) {
+  .infoContainer {
+    min-height: 0.32rem;
+  }
+
   .imageContainer {
     padding-top: 0.16rem;
   }
