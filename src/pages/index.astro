@@ -97,13 +97,13 @@ const { blogs, diaries } = await getContent();
     <section id="diary" class={diary.diaryWrapper} data-reveal>
       <Card>
         <CardHeader title="Diary" icon="/images/calendar.svg" />
-        <ul class:list={['blog-grid', diary.list]}>
+        <ul class:list={['diary-list', diary.list]}>
           {diaries.slice(0, 5).map((entry) => {
             const [year, month, day] = formatDate(entry.publishedAt).split('/');
             return (
               <li>
                 <a
-                  class:list={['blog-card', diary.row]}
+                  class:list={['diary-card', diary.row]}
                   href={diaryPath(entry.id)}
                 >
                   <time class={diary.date} datetime={entry.publishedAt}>
