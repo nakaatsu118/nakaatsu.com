@@ -75,6 +75,22 @@ function startMotion() {
         { margin: '120px' },
       );
     });
+  // Diary rows span the full card width, so they use smaller, bounce-free motion.
+  document
+    .querySelectorAll<HTMLElement>('.diary-list > li')
+    .forEach((element, index) => {
+      inView(
+        element,
+        () => {
+          animate(
+            element,
+            { y: [16, 0], opacity: [0, 1] },
+            { duration: 0.3, delay: 0.05 * index, ease: 'easeOut' },
+          );
+        },
+        { margin: '120px' },
+      );
+    });
   document
     .querySelectorAll<HTMLElement>('.history > div')
     .forEach((element, index) => {
@@ -96,25 +112,29 @@ function startMotion() {
 
   document
     .querySelectorAll<HTMLElement>(
-      '.blog-card, .work-card, .social a, .share-link',
+      '.blog-card, .diary-card, .work-card, .social a, .share-link',
     )
     .forEach((element) => {
       const social = element.matches('.social a');
+      const diary = element.matches('.diary-card');
       const hoverScale = social
         ? 1.2
         : element.matches('.share-link')
           ? 1.1
-          : 1.05;
+          : diary
+            ? 1.01
+            : 1.05;
+      const pressScale = social ? 0.8 : diary ? 0.98 : 0.9;
       let hovered = false;
       let pressed = false;
       const update = () =>
         animate(
           element,
           {
-            scale: pressed ? (social ? 0.8 : 0.9) : hovered ? hoverScale : 1,
+            scale: pressed ? pressScale : hovered ? hoverScale : 1,
             rotate: social && hovered ? 360 : 0,
           },
-          { type: 'spring', stiffness: 400, damping: 11 },
+          { type: 'spring', stiffness: 400, damping: diary ? 40 : 11 },
         );
       hover(element, () => {
         hovered = true;

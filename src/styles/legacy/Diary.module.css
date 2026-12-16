@@ -85,7 +85,7 @@
 .arrow {
   flex-shrink: 0;
   font-size: 0.24rem;
-  color: var(--c-primary);
+  color: var(--c-white-4);
 }
 
 @media screen and (max-width: 768px) {
