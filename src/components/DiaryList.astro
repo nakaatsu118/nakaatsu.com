@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import type { Diary } from '../lib/content';
+import { diaryPath, formatDate } from '../lib/urls.mjs';
+import styles from '../styles/legacy/Diary.module.css';
+interface Props {
+  diaries: Diary[];
+}
+const { diaries } = Astro.props;
+---
+
+<ul class:list={['diary-list', styles.list]}>
+  {diaries.map((entry) => {
+    const [year, month, day] = formatDate(entry.publishedAt).split('/');
+    return (
+      <li>
+        <a class:list={['diary-card', styles.row]} href={diaryPath(entry.id)}>
+          <time class={styles.date} datetime={entry.publishedAt}>
+            <span class={styles.month}>{Number(month)}月</span>
+            <span class={styles.day}>{day}</span>
+            <span class={styles.year}>{year}</span>
+          </time>
+          <div class={styles.text}>
+            <h3>{entry.title}</h3>
+            {entry.category && (
+              <span class={styles.category}>{entry.category.name}</span>
+            )}
+          </div>
+          <Icon name="swap-right" class={styles.arrow} />
+        </a>
+      </li>
+    );
+  })}
+</ul>

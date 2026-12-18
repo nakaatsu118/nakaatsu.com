@@ -4,11 +4,11 @@ import Card from '../components/Card.astro';
 import CardHeader from '../components/CardHeader.astro';
 import Icon from '../components/Icon.astro';
 import BlogCards from '../components/BlogCards.astro';
+import DiaryList from '../components/DiaryList.astro';
 import { getContent } from '../lib/content';
 import welcome from '../styles/legacy/Welcome.module.css';
 import top from '../styles/legacy/TopBlogs.module.css';
 import diary from '../styles/legacy/Diary.module.css';
-import { diaryPath, formatDate } from '../lib/urls.mjs';
 const { blogs, diaries } = await getContent();
 ---
 
@@ -96,33 +96,8 @@ const { blogs, diaries } = await getContent();
   {diaries.length > 0 && (
     <section id="diary" class={diary.diaryWrapper} data-reveal>
       <Card>
-        <CardHeader title="Diary" icon="/images/calendar.svg" />
-        <ul class:list={['diary-list', diary.list]}>
-          {diaries.slice(0, 5).map((entry) => {
-            const [year, month, day] = formatDate(entry.publishedAt).split('/');
-            return (
-              <li>
-                <a
-                  class:list={['diary-card', diary.row]}
-                  href={diaryPath(entry.id)}
-                >
-                  <time class={diary.date} datetime={entry.publishedAt}>
-                    <span class={diary.month}>{Number(month)}月</span>
-                    <span class={diary.day}>{day}</span>
-                    <span class={diary.year}>{year}</span>
-                  </time>
-                  <div class={diary.text}>
-                    <h3>{entry.title}</h3>
-                    {entry.category && (
-                      <span class={diary.category}>{entry.category.name}</span>
-                    )}
-                  </div>
-                  <Icon name="swap-right" class={diary.arrow} />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <CardHeader title="Diary" icon="/images/calendar.svg" link="/diary" />
+        <DiaryList diaries={diaries.slice(0, 5)} />
       </Card>
     </section>
   )}
