@@ -67,6 +67,7 @@ export function getContent(): Promise<Snapshot> {
             '/',
             '/profile',
             '/privacyPolicy',
+            '/diary',
             ...listingPages(data.blogs).map((page) => page.path),
             ...data.blogs.map((blog) => blogPath(blog.id)),
             ...data.diaries.map((diary) => diaryPath(diary.id)),

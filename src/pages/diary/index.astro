@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import CardHeader from '../../components/CardHeader.astro';
+import DiaryList from '../../components/DiaryList.astro';
+import { getContent } from '../../lib/content';
+import styles from '../../styles/legacy/Diary.module.css';
+const { diaries } = await getContent();
+---
+
+<Layout title="Diary">
+  <section class={styles.diaryWrapper} data-reveal>
+    <Card>
+      <CardHeader
+        title="Diary"
+        icon="/images/calendar.svg"
+        link="/diary"
+        share
+        primary
+      />
+      <DiaryList diaries={diaries} />
+      {diaries.length === 0 && <p>日記がありません。</p>}
+    </Card>
+  </section>
+</Layout>

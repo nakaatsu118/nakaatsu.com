@@ -85,7 +85,12 @@ function startMotion() {
           animate(
             element,
             { y: [16, 0], opacity: [0, 1] },
-            { duration: 0.3, delay: 0.05 * index, ease: 'easeOut' },
+            // Cap the stagger so rows far down the /diary list don't wait.
+            {
+              duration: 0.3,
+              delay: 0.05 * Math.min(index, 4),
+              ease: 'easeOut',
+            },
           );
         },
         { margin: '120px' },

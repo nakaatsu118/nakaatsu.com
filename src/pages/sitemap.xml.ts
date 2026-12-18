@@ -14,6 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
       '/',
       '/profile',
       '/privacyPolicy',
+      '/diary',
       ...listingPages(blogs).map((page) => page.path),
     ].map(
       (path) => `<url><loc>${escape(new URL(path, site).href)}</loc></url>`,
